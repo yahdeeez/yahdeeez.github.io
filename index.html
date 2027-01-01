@@ -1,86 +1,362 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Links</title>
-
-  <meta charset="UTF-8">
-  <meta name="last-modified" content="2027-01-01T12:46:56+0000">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-  >
-
-  <meta property="og:title" content="Personal Links" />
-  <meta name="author" content="MY SHIT" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="description" content="Just a linktree of personal tools on one page for easier access." />
-  <meta property="og:description" content="Just a linktree of personal tools on one page for easier access." />
-  <meta property="og:site_name" content="Personal Links" />
-  <meta property="og:image" content="./images/profile.jpeg" />
-  <meta property="og:type" content="article" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:image" content="./images/profile.jpeg" />
-  <meta property="twitter:title" content="Personal Links" />
-
-  <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./images/favicons/favicon-16x16.png">
-  <link rel="manifest" href="./images/favicons/site.webmanifest">
-  <link rel="shortcut icon" href="./images/favicons/favicon.ico">
-  <meta name="apple-mobile-web-app-title" content="Personal Links">
-  <meta name="application-name" content="Personal Links">
-  <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="msapplication-config" content="./images/favicons/browserconfig.xml">
-  <meta name="theme-color" content="#ffffff">
-
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700&family=Permanent+Marker&family=Special+Elite&family=UnifrakturMaguntia&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=2027-01-01T12:46:56+0000" />
-  
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Just a linktree of personal tools on one page for easier access.">
+  <meta name="theme-color" content="#151314" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e8e4dc" media="(prefers-color-scheme: light)">
+  <title>Personal Links | yahdeeez</title>
+  <!-- Fonts are optional: system fonts are used if Google Fonts is unavailable. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Special+Elite&amp;display=swap">
+  <style>
+    /* EDIT COLORS HERE */
+    :root {
+      color-scheme: light;
+      --bg: #e8e4dc;
+      --text: #141112;
+      --panel: #fff;
+      --accent: #b50d1c;
+      --muted: #4e4647;
+      --width: 540px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #151314;
+        --text: #f1ece4;
+        --panel: #262224;
+        --accent: #ff4a55;
+        --muted: #c5b9b8;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(
+        37deg, transparent 0 46px,
+        rgb(128 128 128 / .16) 46px 90px,
+        rgb(200 20 40 / .14) 90px 98px
+      );
+      font: 16px/1.5 'Special Elite', 'Courier New', monospace;
+      overflow-wrap: anywhere;
+    }
+    .container {
+      width: 100%;
+      max-width: var(--width);
+      margin: auto;
+      padding: calc(22px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .art {
+      width: min(164px, 45vw);
+      display: block;
+      margin: 0 auto 12px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .profile-pic {
+      width: clamp(80px, 23vw, 112px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      display: block;
+      margin: 0 auto;
+    }
+    .avatar-fallback {
+      display: grid;
+      place-items: center;
+      background: var(--panel);
+      font: 700 34px/1 Arial, sans-serif;
+    }
+    .profile .name {
+      font: 400 clamp(2.2rem, 9vw, 3.2rem)/1.25 Anton, Impact, sans-serif;
+      margin: 13px 0 8px;
+      letter-spacing: .015em;
+    }
+    .name i {
+      display: inline-block;
+      font-style: normal;
+      padding: 0 5px;
+      margin: 2px;
+      background: #fff;
+      color: #111;
+    }
+    .name i:nth-child(3n) { background: #a80d24; color: #fff; transform: rotate(5deg); }
+    .name i:nth-child(3n+1) { background: #111; color: #fff; transform: rotate(-5deg); }
+    .name .word { display: inline-block; margin: 0 3px; }
+    .description {
+      color: var(--muted);
+      margin: 12px auto 25px;
+      max-width: 38ch;
+      text-wrap: balance;
+    }
+    .directory { text-align: left; }
+    .controls { display: grid; gap: 10px; margin-bottom: 20px; }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 2px solid var(--text);
+      background: var(--panel);
+    }
+    .search > span { color: var(--accent); font: 700 22px/1 Arial, sans-serif; }
+    .search input {
+      width: 100%;
+      min-width: 0;
+      padding: 3px 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+    }
+    .search input:focus { outline: none; }
+    .search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .search input::placeholder { color: var(--muted); opacity: 1; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter {
+      border: 2px solid var(--text);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 0;
+      padding: 7px 11px;
+      font: 14px/1.2 'Special Elite', 'Courier New', monospace;
+      cursor: pointer;
+    }
+    .filter[aria-pressed="true"] { color: var(--bg); background: var(--text); }
+    .links { display: grid; gap: 16px; }
+    /* Forgiving link layout: every direct anchor is a card.
+       Text flows vertically; icons and arrows never take up text columns. */
+    .links > a {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      min-width: 0;
+      min-height: 58px;
+      padding: 12px 42px 12px 55px;
+      gap: 0;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: bold;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      white-space: normal;
+      text-decoration: none;
+      border: 3px solid var(--text);
+      box-shadow: 5px 5px 0 var(--accent);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .links > a:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--accent); }
+    .links > a:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--accent); }
+    .links > a > :not(.link-icon):not(.link-arrow) { min-width: 0; max-width: 100%; }
+    .links > a .link-icon, .links > a::before,
+    .links > a .link-arrow, .links > a::after {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font: 700 20px/1 Arial, sans-serif;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .links > a .link-icon, .links > a::before { left: 12px; width: 30px; }
+    .links > a .link-arrow, .links > a::after { right: 12px; width: 20px; }
+    .links > a:not(:has(.link-icon))::before { content: "◉"; content: "◉" / ""; }
+    .links > a[data-icon]:not(:has(.link-icon))::before { content: attr(data-icon); content: attr(data-icon) / ""; }
+    .links > a:not(:has(.link-arrow))::after { content: "↗"; content: "↗" / ""; }
+    .links > a .link-name { display: block; font-size: 17px; font-weight: bold; line-height: 1.3; }
+    .links > a .link-description, .links > a small {
+      display: block;
+      min-width: 0;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: normal;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .empty { padding: 18px 12px; border: 2px dashed var(--muted); text-align: center; color: var(--muted); }
+    .footer { margin-top: 30px; font-size: 13px; color: var(--muted); }
+    .footer a { color: var(--text); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 360px) {
+      .container { padding-inline: 14px; }
+      .links > a { padding-inline: 46px 33px; }
+      .links > a .link-icon, .links > a::before { left: 7px; }
+      .links > a .link-arrow, .links > a::after { right: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+<meta name="generator" content="Free Visual HTML Editor">
 </head>
 <body>
-  
-  <div class="container">
-    <svg class="art" viewBox="0 0 200 172" aria-hidden="true"><path d="M100 8L190 154H10Z"/><path d="M50 108q50-48 100 0q-50 40-100 0"/><circle cx="100" cy="108" r="15"/><circle cx="100" cy="108" r="5"/></svg>
-    <div class="profile">
-      <img src="./images/profile.jpeg" alt="Profile Picture" class="profile-pic" />
+  <main class="container">
+    <!-- Original Street Oracle artwork retained from your current page. -->
+    <svg class="art" viewBox="0 0 200 172" aria-hidden="true"><path d="M100 8L190 154H10Z"></path><path d="M50 108q50-48 100 0q-50 40-100 0"></path><circle cx="100" cy="108" r="15"></circle><circle cx="100" cy="108" r="5"></circle></svg>
+
+    <!-- ================= EDIT PROFILE HERE ================= -->
+    <header class="profile">
+      <img id="avatar" src="https://raw.githubusercontent.com/yahdeeez/yahdeeez.github.io/gh-pages/images/profile.jpeg" alt="Profile picture" width="112" height="112" class="profile-pic">
+      <span id="avatar-fallback" class="profile-pic avatar-fallback" aria-hidden="true" hidden="">Y</span>
       <h1 class="name">MY SHIT</h1>
       <p class="description">Just a linktree of personal tools on one page for easier access.</p>
-    </div>
+    </header>
 
-    <div class="links" aria-label="Primary links">
-      
-        
-        <a href="https://zhgchg.li" target="_blank" class="link-button" alt="ZhgChgLi Tech & Travel Blog" title="ZhgChgLi Tech & Travel Blog">
-          
-          <i class="fa-solid fa-rss"></i> <span class="link-text">Tech Blog <span class='link-button-text'>(120+ Posts)</span></span>
-        </a>
-      
-    </div>
-
-    <div class="button-container">
-      <div class="button-group">
-        
+    <section class="directory" aria-label="Link directory">
+      <div class="controls" id="controls" hidden="">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" aria-label="Search links" placeholder="Search links..." autocomplete="off">
+        </label>
+        <div id="filters" class="filters" role="group" aria-label="Filter links by category"></div>
       </div>
-    </div>
 
+      <!-- ================= EDIT LINKS HERE =================
+        Copy any <a> block inside this list. No nested spans or classes needed.
+        href = destination URL
+        data-category = category (optional; defaults to Other)
+        data-icon = optional icon or emoji (default: ◉)
+        The text inside the anchor is its title.
+        <small> = optional description on its own line.
+        Keep target="_blank" rel="noopener noreferrer" to open in a new tab.
+        Older link-button markup also works, including separate name/description spans.
+      -->
+      <div class="links" id="links">
+
+        <a data-category="Websites" href="https://yahdeeez.github.io/aamva-studio/" target="_blank" rel="noopener noreferrer">
+          AAMVA Studio
+          <small>PDF417 generator and decoder
+        </small></a>
+
+        <a data-category="Repositories" data-icon="&lt;/&gt;" href="https://github.com/yahdeeez/yahdeeez.github.io" target="_blank" rel="noopener noreferrer">
+          Personal Links — Source
+          <small>GitHub repository</small>
+        </a>
+
+        <!-- EXAMPLES (copy outside this comment and change the URLs):
+
+        <a data-category="Pages" data-icon="▣" href="https://yahdeeez.github.io/REPO-NAME/" target="_blank" rel="noopener noreferrer">
+          My Project
+          <small>Open the live GitHub Pages site</small>
+        </a>
+
+        <a data-category="Repositories" data-icon="&lt;/&gt;" href="https://github.com/yahdeeez/REPO-NAME" target="_blank" rel="noopener noreferrer">
+          My Repository
+          <small>View source code</small>
+        </a>
+
+        <a data-category="Tools" data-icon="⚙" href="https://example.com" target="_blank" rel="noopener noreferrer">
+          My Tool
+          <small>What it does</small>
+        </a>
+
+        <a href="https://example.com">Title only (no category or description)</a>
+
+        -->
+
+        <!-- Add more links above this line. -->
+      </div><small>
+      <p id="empty" class="empty" role="status" hidden="">No matching links.</p>
+      <!-- ================= END EDIT LINKS ================= -->
+    </small></section><small>
+
+    <!-- ================= EDIT FOOTER HERE ================= -->
     <footer class="footer">
-      🎉
-
-      <div class="copyright">© 2027 Powered by <a href="https://github.com/yahdeeez" target="_blank">yahdeeez</a>
-</div>
+      <div aria-hidden="true">🎉</div>
+      <div>© <span id="year">2027</span> Powered by <a href="https://github.com/yahdeeez" target="_blank" rel="noopener noreferrer">yahdeeez</a></div>
     </footer>
-  </div>
-  
-  
-  <script src="./scripts.js?v=2027-01-01T12:46:56+0000"></script>
-  
-</body>
-</html>
+  </small></main><small>
+
+  <script>
+    // No configuration needed below this line.
+    // Decorative cut-out typography, based on your current page.
+    const heading = document.querySelector('.name');
+    const name = heading.textContent.trim();
+    heading.setAttribute('aria-label', name);
+    heading.replaceChildren();
+    for (const word of name.split(/\s+/)) {
+      const wrapper = document.createElement('span');
+      wrapper.className = 'word';
+      wrapper.setAttribute('aria-hidden', 'true');
+      for (const letter of word) {
+        const tile = document.createElement('i');
+        tile.textContent = letter;
+        wrapper.append(tile);
+      }
+      heading.append(wrapper, ' ');
+    }
+
+    // Fall back to your GitHub avatar, then initials, if the profile image is missing.
+    const avatar = document.getElementById('avatar');
+    let attemptedFallback = false;
+    function recoverAvatar() {
+      if (!attemptedFallback) {
+        attemptedFallback = true;
+        avatar.src = 'https://github.com/yahdeeez.png?size=224';
+      } else {
+        avatar.hidden = true;
+        document.getElementById('avatar-fallback').hidden = false;
+      }
+    }
+    avatar.addEventListener('error', recoverAvatar);
+    if (avatar.complete && !avatar.naturalWidth) recoverAvatar();
+
+    // Only the links you manually add are indexed. No GitHub API or token required.
+    const links = Array.from(document.querySelectorAll('#links > a[href]'));
+    const search = document.getElementById('search');
+    const filters = document.getElementById('filters');
+    const empty = document.getElementById('empty');
+    let selected = null;
+    const categoryFor = link => (link.dataset.category || 'Other').trim() || 'Other';
+    const categories = [...new Set(links.map(categoryFor))];
+    const buttons = [];
+
+    function refresh() {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const link of links) {
+        const haystack = [link.textContent, link.getAttribute('href'), categoryFor(link)].join(' ').toLocaleLowerCase();
+        const matches = (!selected || categoryFor(link) === selected) && haystack.includes(query);
+        link.hidden = !matches;
+        if (matches) visible++;
+      }
+      for (const button of buttons) button.element.setAttribute('aria-pressed', String(button.value === selected));
+      empty.hidden = visible !== 0;
+      empty.textContent = links.length ? 'No matching links.' : 'No links have been added yet.';
+    }
+    function addFilter(label, value) {
+      const element = document.createElement('button');
+      element.type = 'button';
+      element.className = 'filter';
+      element.textContent = label;
+      element.addEventListener('click', () => { selected = value; refresh(); });
+      buttons.push({ element, value });
+      filters.append(element);
+    }
+    addFilter('All', null);
+    for (const category of categories) addFilter(category, category);
+    search.addEventListener('input', refresh);
+    document.getElementById('controls').hidden = !links.length;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    refresh();
+  </script>
+
+
+
+</small><div id="fvhe-watermark" style="position:fixed!important;bottom:0!important;left:0!important;right:0!important;background:linear-gradient(90deg,#0d1520,#112040)!important;border-top:1px solid rgba(10,167,255,.45)!important;padding:8px 20px!important;text-align:center!important;font:500 12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif!important;color:rgba(230,240,255,.75)!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important"><span style="color:#0aa7ff;font-size:16px">✏️</span><span>Edited with <strong style="color:#4dc8ff">Free Visual HTML Editor</strong></span><span style="opacity:.35">|</span><a href="https://onlinegratis.net/buy/free-html-editor.php?src=watermark" target="_blank" rel="noopener" style="color:#f5b432;text-decoration:none;font-weight:700">⭐ Upgrade to PRO</a></div>
+</body></html>
